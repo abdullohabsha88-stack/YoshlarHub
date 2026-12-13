@@ -1,0 +1,327 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile, preferences, saved IDs, and CV data.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["youth", "minor", "mentor", "employer", "investor", "admin"] },
+        "age": { "type": "number" },
+        "isMinor": { "type": "boolean" },
+        "hidePrivateContacts": { "type": "boolean" },
+        "region": { "type": "string", "maxLength": 100 },
+        "district": { "type": "string", "maxLength": 100 },
+        "bio": { "type": "string", "maxLength": 1000 },
+        "skills": { "type": "array", "description": "Up to 30 skill strings." },
+        "interests": { "type": "array", "description": "Up to 15 club interest strings." },
+        "blocked": { "type": "boolean" },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "theme": { "type": "string", "enum": ["light", "dark"] },
+        "activeRegion": { "type": "string", "maxLength": 100 },
+        "recentSearches": { "type": "array", "description": "Up to 10 recent search terms." },
+        "savedStartupIds": { "type": "array", "description": "Saved startup IDs." },
+        "savedJobIds": { "type": "array", "description": "Saved job IDs." },
+        "savedArticleIds": { "type": "array", "description": "Saved article IDs." },
+        "joinedGroupIds": { "type": "array", "description": "Joined group IDs." },
+        "cv": { "type": "object", "description": "Structured CV builder document." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email", "role", "age", "isMinor", "hidePrivateContacts", "region", "district", "bio", "skills", "interests", "blocked", "createdAt", "updatedAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "User notification entry inside /users/{userId}/notifications.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "description", "read", "createdAt", "updatedAt"]
+    },
+    "Startup": {
+      "title": "Startup",
+      "description": "Community startup pitch published by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "authorRole": { "type": "string", "maxLength": 120 },
+        "name": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "tagline": { "type": "string", "maxLength": 240 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 3000 },
+        "problem": { "type": "string", "minLength": 8, "maxLength": 1500 },
+        "solution": { "type": "string", "minLength": 8, "maxLength": 1500 },
+        "features": { "type": "array", "description": "Up to 15 feature strings." },
+        "roadmap": { "type": "string", "maxLength": 1500 },
+        "category": { "type": "string", "maxLength": 80 },
+        "stage": { "type": "string", "maxLength": 80 },
+        "collaborationType": { "type": "string", "maxLength": 120 },
+        "fundingNeeded": { "type": "string", "maxLength": 120 },
+        "fundingUsage": { "type": "string", "maxLength": 400 },
+        "team": { "type": "string", "maxLength": 400 },
+        "mediaUrl": { "type": "string", "maxLength": 500 },
+        "region": { "type": "string", "maxLength": 100 },
+        "views": { "type": "number" },
+        "status": { "type": "string", "enum": ["approved", "pending", "rejected"] },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "authorName", "authorRole", "name", "tagline", "description", "problem", "solution", "roadmap", "category", "stage", "collaborationType", "team", "region", "views", "status", "isDemo", "createdAt", "updatedAt"]
+    },
+    "CollaborationInquiry": {
+      "title": "CollaborationInquiry",
+      "description": "Collaboration or mentorship inquiry for a startup.",
+      "type": "object",
+      "properties": {
+        "startupId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "startupName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "inquiryType": { "type": "string", "maxLength": 120 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["Yuborildi", "Korib chiqildi"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["startupId", "startupName", "senderUid", "senderName", "inquiryType", "message", "status", "createdAt", "updatedAt"]
+    },
+    "JobApplication": {
+      "title": "JobApplication",
+      "description": "User application to a job or internship.",
+      "type": "object",
+      "properties": {
+        "jobId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jobTitle": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "company": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "applicantUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "applicantName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "coverNote": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "cvSnapshot": { "type": "object", "description": "Snapshot of applicant CV." },
+        "employerUid": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["Yuborildi", "Korib chiqilmoqda", "Suhbatga chaqirildi"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["jobId", "jobTitle", "company", "applicantUid", "applicantName", "coverNote", "cvSnapshot", "status", "createdAt", "updatedAt"]
+    },
+    "GrantOpportunity": {
+      "title": "GrantOpportunity",
+      "description": "Admin-published grant or contest opportunity.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "organization": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "category": { "type": "string", "maxLength": 80 },
+        "shortDesc": { "type": "string", "maxLength": 500 },
+        "fullDesc": { "type": "string", "maxLength": 3000 },
+        "deadline": { "type": "string", "maxLength": 40 },
+        "eligibility": { "type": "string", "maxLength": 400 },
+        "requiredDocs": { "type": "array", "description": "Required document names." },
+        "region": { "type": "string", "maxLength": 100 },
+        "amountOrBenefit": { "type": "string", "maxLength": 200 },
+        "officialSourceUrl": { "type": "string", "maxLength": 500 },
+        "isDemo": { "type": "boolean" },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "organization", "category", "shortDesc", "fullDesc", "deadline", "eligibility", "requiredDocs", "region", "amountOrBenefit", "isDemo", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "GrantApplication": {
+      "title": "GrantApplication",
+      "description": "User application to a grant or competition.",
+      "type": "object",
+      "properties": {
+        "grantId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "grantTitle": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "organization": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "applicantUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "institution": { "type": "string", "maxLength": 160 },
+        "contactInfo": { "type": "string", "maxLength": 160 },
+        "projectDescription": { "type": "string", "minLength": 10, "maxLength": 3000 },
+        "docsConfirmed": { "type": "boolean" },
+        "attachmentNote": { "type": "string", "maxLength": 400 },
+        "status": { "type": "string", "enum": ["Yuborildi", "Korib chiqilmoqda", "Qoshimcha malumot kerak", "Qabul qilindi", "Rad etildi"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["grantId", "grantTitle", "organization", "applicantUid", "fullName", "institution", "contactInfo", "projectDescription", "docsConfirmed", "attachmentNote", "status", "createdAt", "updatedAt"]
+    },
+    "MentorshipRequest": {
+      "title": "MentorshipRequest",
+      "description": "Mentorship request submitted by a user.",
+      "type": "object",
+      "properties": {
+        "mentorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mentorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "userUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "topic": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["Kutilmoqda", "Tasdiqlandi", "Yakunlandi"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["mentorId", "mentorName", "userUid", "userName", "topic", "message", "status", "createdAt", "updatedAt"]
+    },
+    "ClubArticle": {
+      "title": "ClubArticle",
+      "description": "Knowledge club article published by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 4, "maxLength": 180 },
+        "summary": { "type": "string", "minLength": 6, "maxLength": 400 },
+        "content": { "type": "string", "minLength": 10, "maxLength": 8000 },
+        "category": { "type": "string", "maxLength": 80 },
+        "contentType": { "type": "string", "maxLength": 80 },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "readMinutes": { "type": "number" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "summary", "content", "category", "contentType", "authorUid", "authorName", "readMinutes", "isDemo", "createdAt", "updatedAt"]
+    },
+    "ClubComment": {
+      "title": "ClubComment",
+      "description": "Comment under a club article.",
+      "type": "object",
+      "properties": {
+        "articleId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "text": { "type": "string", "minLength": 2, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["articleId", "authorUid", "authorName", "text", "createdAt"]
+    },
+    "SafetyReport": {
+      "title": "SafetyReport",
+      "description": "Moderation and youth safety report.",
+      "type": "object",
+      "properties": {
+        "targetType": { "type": "string", "enum": ["startup", "job", "article", "user"] },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetTitle": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "reason": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "reporterUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "status": { "type": "string", "enum": ["Yangi", "Korib chiqilmoqda", "Hal qilindi"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["targetType", "targetId", "targetTitle", "reason", "reporterUid", "reporterName", "status", "createdAt", "updatedAt"]
+    },
+    "CatalogModerationOverride": {
+      "title": "CatalogModerationOverride",
+      "description": "Admin moderation or verification state override for catalog items.",
+      "type": "object",
+      "properties": {
+        "targetType": { "type": "string", "enum": ["startup", "job", "mentor"] },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": { "type": "string", "enum": ["approved", "pending", "rejected"] },
+        "verified": { "type": "boolean" },
+        "approved": { "type": "boolean" },
+        "updatedByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "scope": { "type": "string", "enum": ["public"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["targetType", "targetId", "scope", "updatedByUid", "updatedAt"]
+    },
+    "JobVacancy": {
+      "title": "JobVacancy",
+      "description": "Employer-published job or internship vacancy.",
+      "type": "object",
+      "properties": {
+        "employerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "company": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "companyAbout": { "type": "string", "maxLength": 1000 },
+        "country": { "type": "string", "maxLength": 80 },
+        "city": { "type": "string", "maxLength": 80 },
+        "section": { "type": "string", "maxLength": 80 },
+        "profession": { "type": "string", "maxLength": 80 },
+        "workType": { "type": "string", "maxLength": 60 },
+        "salaryRange": { "type": "string", "maxLength": 120 },
+        "experienceLevel": { "type": "string", "maxLength": 60 },
+        "languageReq": { "type": "string", "maxLength": 120 },
+        "requirements": { "type": "array", "description": "Up to 15 requirements." },
+        "responsibilities": { "type": "array", "description": "Up to 15 responsibilities." },
+        "conditions": { "type": "array", "description": "Up to 15 conditions." },
+        "employerContactInfo": { "type": "string", "maxLength": 160 },
+        "deadline": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["Faol", "Muddati tugagan"] },
+        "verified": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["employerUid", "title", "company", "companyAbout", "country", "city", "section", "profession", "workType", "salaryRange", "experienceLevel", "languageReq", "requirements", "responsibilities", "conditions", "employerContactInfo", "deadline", "status", "verified", "isDemo", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profiles, CV, and saved item references."
+    },
+    "/users/{userId}/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "Private per-user notifications."
+    },
+    "/startups/{startupId}": {
+      "schema": { "$ref": "#/entities/Startup" },
+      "description": "Authenticated startup marketplace submissions."
+    },
+    "/collaborations/{collabId}": {
+      "schema": { "$ref": "#/entities/CollaborationInquiry" },
+      "description": "User startup collaboration inquiries."
+    },
+    "/jobApplications/{appId}": {
+      "schema": { "$ref": "#/entities/JobApplication" },
+      "description": "User job and internship applications."
+    },
+    "/grants/{grantId}": {
+      "schema": { "$ref": "#/entities/GrantOpportunity" },
+      "description": "Admin-managed grant opportunities."
+    },
+    "/grantApplications/{appId}": {
+      "schema": { "$ref": "#/entities/GrantApplication" },
+      "description": "User grant applications."
+    },
+    "/mentorshipRequests/{reqId}": {
+      "schema": { "$ref": "#/entities/MentorshipRequest" },
+      "description": "User mentorship requests."
+    },
+    "/articles/{articleId}": {
+      "schema": { "$ref": "#/entities/ClubArticle" },
+      "description": "Youth Club knowledge articles."
+    },
+    "/articles/{articleId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/ClubComment" },
+      "description": "Comments on Youth Club articles."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/SafetyReport" },
+      "description": "Moderation and youth safety reports."
+    },
+    "/catalogOverrides/{overrideId}": {
+      "schema": { "$ref": "#/entities/CatalogModerationOverride" },
+      "description": "Admin moderation overrides for demo catalog entries."
+    },
+    "/jobs/{jobId}": {
+      "schema": { "$ref": "#/entities/JobVacancy" },
+      "description": "Employer and admin published job vacancies."
+    }
+  }
+}
